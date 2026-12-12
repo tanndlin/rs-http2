@@ -72,15 +72,10 @@ fn handle_get(request: &Request, state: &mut ConnectionState) -> Result<Response
                 .header("content-length".to_string(), len.to_string())
                 .body(bytes);
 
-            if slice.is_some() {
+            if let Some(slice) = slice {
                 builder = builder.status_code(StatusCode::PartialContent).header(
                     "content-range".to_string(),
-                    format!(
-                        "bytes {}-{}/{}",
-                        slice.unwrap().0,
-                        slice.unwrap().1.unwrap_or(len - 1),
-                        len
-                    ),
+                    format!("bytes {}-{}/{}", slice.0, slice.1.unwrap_or(len - 1), len),
                 );
             } else {
                 builder = builder.status_code(StatusCode::Ok);
@@ -133,15 +128,10 @@ fn handle_head(request: &Request, state: &mut ConnectionState) -> Result<Respons
                 .header("content-type".to_string(), content_type.to_string())
                 .header("content-length".to_string(), len.to_string());
 
-            if slice.is_some() {
+            if let Some(slice) = slice {
                 builder = builder.status_code(StatusCode::PartialContent).header(
                     "content-range".to_string(),
-                    format!(
-                        "bytes {}-{}/{}",
-                        slice.unwrap().0,
-                        slice.unwrap().1.unwrap_or(len - 1),
-                        len
-                    ),
+                    format!("bytes {}-{}/{}", slice.0, slice.1.unwrap_or(len - 1), len),
                 );
             } else {
                 builder = builder.status_code(StatusCode::Ok);
