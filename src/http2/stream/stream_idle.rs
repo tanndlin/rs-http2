@@ -67,9 +67,3 @@ impl HTTP2StreamIdle {
         Ok((self.into(), vec![]))
     }
 }
-
-impl From<HTTP2StreamIdle> for HTTP2Stream {
-    fn from(value: HTTP2StreamIdle) -> Self {
-        HTTP2Stream::Idle(value)
-    }
-}

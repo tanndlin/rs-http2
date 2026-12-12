@@ -64,9 +64,3 @@ impl HTTP2StreamHalfClosedRemote {
         HTTP2StreamClosed::new(self.id, end_stream).into()
     }
 }
-
-impl From<HTTP2StreamHalfClosedRemote> for HTTP2Stream {
-    fn from(s: HTTP2StreamHalfClosedRemote) -> Self {
-        HTTP2Stream::HalfClosedRemote(s)
-    }
-}

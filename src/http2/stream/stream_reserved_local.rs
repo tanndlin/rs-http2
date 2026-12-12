@@ -17,9 +17,3 @@ impl HTTP2StreamReservedLocal {
         todo!("Implement handle_frame for reserved (local) stream")
     }
 }
-
-impl From<HTTP2StreamReservedLocal> for HTTP2Stream {
-    fn from(stream: HTTP2StreamReservedLocal) -> Self {
-        HTTP2Stream::ReservedLocal(stream)
-    }
-}

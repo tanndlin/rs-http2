@@ -10,7 +10,7 @@ use crate::http2::{
     },
 };
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, derive_more::From)]
 pub enum HTTP2Stream {
     Idle(HTTP2StreamIdle),
     Open(HTTP2StreamOpen),

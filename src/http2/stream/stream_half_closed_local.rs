@@ -54,9 +54,3 @@ impl HTTP2StreamHalfClosedLocal {
         HTTP2StreamClosed::new(self.id, end_stream).into()
     }
 }
-
-impl From<HTTP2StreamHalfClosedLocal> for HTTP2Stream {
-    fn from(s: HTTP2StreamHalfClosedLocal) -> Self {
-        HTTP2Stream::HalfClosedLocal(s)
-    }
-}

@@ -17,9 +17,3 @@ impl HTTP2StreamReservedRemote {
         todo!("Implement handle_frame for reserved (remote) stream")
     }
 }
-
-impl From<HTTP2StreamReservedRemote> for HTTP2Stream {
-    fn from(stream: HTTP2StreamReservedRemote) -> Self {
-        HTTP2Stream::ReservedRemote(stream)
-    }
-}
