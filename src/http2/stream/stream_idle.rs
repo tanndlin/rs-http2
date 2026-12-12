@@ -24,7 +24,7 @@ impl HTTP2StreamIdle {
             _ => {
                 println!("Got non-header/priority frame in idle state");
                 Err((
-                    self.close(false), // TODO: Check whether this should be true or false
+                    self.close(false),
                     HTTP2Error::Connection(HTTP2ErrorCode::ProtocolError),
                 ))
             }
