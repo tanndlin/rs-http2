@@ -89,13 +89,11 @@ impl HeaderBuilder {
                         error_code: HTTP2ErrorCode::ProtocolError,
                     }));
                 }
-                "te" => {
-                    if value.to_lowercase() != "trailers" {
-                        return Err(HTTP2Error::Stream(StreamError {
-                            stream_id,
-                            error_code: HTTP2ErrorCode::ProtocolError,
-                        }));
-                    }
+                "te" if value.to_lowercase() != "trailers" => {
+                    return Err(HTTP2Error::Stream(StreamError {
+                        stream_id,
+                        error_code: HTTP2ErrorCode::ProtocolError,
+                    }));
                 }
                 _ => (),
             }
@@ -120,9 +118,5 @@ fn is_req_psuedo_header_valid(key: &str, value: &str) -> bool {
     }
 
     // Value must not be empty
-    if value.is_empty() {
-        return false;
-    }
-
-    true
+    !value.is_empty()
 }
