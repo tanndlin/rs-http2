@@ -27,6 +27,7 @@ use crate::{
     util::u32_from_3_bytes,
 };
 
+use clap::Parser;
 use openssl::ssl::{SslAcceptor, SslFiletype, SslMethod, SslStream};
 use threadpool::ThreadPool;
 
@@ -37,17 +38,25 @@ mod response;
 mod types;
 mod util;
 
+#[derive(Parser)]
+#[command(version, about)]
+struct Args {
+    /// Directory to serve files from
+    #[arg(value_parser = parse_dir)]
+    serve_location: PathBuf,
+}
+
+fn parse_dir(s: &str) -> Result<PathBuf, String> {
+    let path = PathBuf::from(s);
+    if path.is_dir() {
+        Ok(path)
+    } else {
+        Err(format!("Serve location must be a directory, got {s}"))
+    }
+}
+
 fn main() {
-    // Log args
-    let args: Vec<String> = std::env::args().collect();
-    dbg!(&args);
-    assert!(args.len() == 2, "Expected 1 argument (serve folder)");
-    let serve_location = PathBuf::from(&args[1]);
-    assert!(
-        serve_location.is_dir(),
-        "Serve location must be a directory, got {}",
-        args[1]
-    );
+    let Args { serve_location } = Args::parse();
     println!("Serving files from: {}", serve_location.display());
 
     let cache = Arc::new(Mutex::new(HashMap::new()));

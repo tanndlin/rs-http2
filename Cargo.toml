@@ -5,6 +5,7 @@ edition = "2024"
 
 [dependencies]
 chrono = "0.4.44"
+clap = { version = "4.6.10", features = ["derive"] }
 hpack = "0.3.0"
 openssl = { version = "0.10.75", features = ["vendored"] }
 threadpool = "1.8.1"
