@@ -7,7 +7,7 @@ use crate::http2::{
     psuedo_headers::PsuedoHeader,
 };
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Default)]
 pub struct HeaderBuilder {
     data: Vec<u8>,
 }
@@ -102,10 +102,6 @@ impl HeaderBuilder {
         }
 
         Ok(headers)
-    }
-
-    pub fn new() -> Self {
-        Self { data: vec![] }
     }
 
     pub fn waiting_for_continuation(&self) -> bool {

@@ -29,7 +29,7 @@ impl HTTP2StreamOpen {
     pub fn new(id: u32) -> Self {
         Self {
             id,
-            header_builder: HeaderBuilder::new(),
+            header_builder: HeaderBuilder::default(),
             pending_request: None,
         }
     }
