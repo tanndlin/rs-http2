@@ -269,7 +269,7 @@ fn handle_client(
             Err(e) => match e {
                 HTTP2Error::Connection(HTTP2ErrorCode::NoError) => (),
                 HTTP2Error::Connection(e) => {
-                    let go_away = GoAwayFrame::from(e);
+                    let go_away = GoAwayFrame::new(e, state.last_stream_id);
                     if let Err(write_error) = tcp_stream.write_all(&go_away.to_bytes()) {
                         println!("Error writing GOAWAY frame to stream: {write_error}");
                     }

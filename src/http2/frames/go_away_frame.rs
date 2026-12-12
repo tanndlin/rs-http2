@@ -35,14 +35,8 @@ impl TryFrom<&[u8]> for GoAwayFrame {
     }
 }
 
-impl From<HTTP2ErrorCode> for GoAwayFrame {
-    fn from(e: HTTP2ErrorCode) -> Self {
-        GoAwayFrame::new(e as u32)
-    }
-}
-
 impl GoAwayFrame {
-    pub fn new(error_code: u32) -> Self {
+    pub fn new(error_code: HTTP2ErrorCode, last_stream_id: u32) -> Self {
         Self {
             header: FrameHeader {
                 length: 8,
@@ -50,8 +44,8 @@ impl GoAwayFrame {
                 flags: 0,
                 stream_id: 0,
             },
-            last_stream_id: 0, // TODO
-            error_code,
+            last_stream_id: last_stream_id & 0x7FFF_FFFF,
+            error_code: error_code as u32,
             data: vec![], // TODO
         }
     }
